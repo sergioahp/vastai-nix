@@ -1,6 +1,23 @@
 {
   description = "Vast.ai CLI - Command line interface for Vast.ai GPU cloud platform";
 
+  # This flake builds the vastai Python package from source using a pure, declarative approach.
+  #
+  # Key challenges addressed:
+  # 1. poetry-dynamic-versioning: The upstream package uses poetry-dynamic-versioning which
+  #    requires git metadata at build time. We patch pyproject.toml to use poetry-core with
+  #    a static version instead.
+  #
+  # 2. Version constraints: The upstream pyproject.toml has overly strict version pins that
+  #    don't match nixpkgs versions. After testing each constraint individually:
+  #    - argcomplete==3.5.1 must be relaxed (nixpkgs has 3.6.2)
+  #    - python-dateutil==2.6.1 must be relaxed (nixpkgs has 2.9.0.post0)
+  #    - cryptography<45.0.0 must be relaxed (nixpkgs has 45.0.4)
+  #    - xdg works with original name (no patching needed)
+  #
+  # 3. Import check: vast.py creates directories at import time, which fails in the Nix
+  #    sandbox with permission errors. We disable pythonImportsCheck to work around this.
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
