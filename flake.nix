@@ -48,11 +48,13 @@
               --replace-fail '"poetry-dynamic-versioning (>=1.8.1,<2.0.0)",' ""
 
             # Relax overly strict dependency version constraints to match nixpkgs
+            # - argcomplete: pyproject wants ==3.5.1, nixpkgs has 3.6.2
+            # - python-dateutil: pyproject wants ==2.6.1, nixpkgs has 2.9.0.post0
+            # - cryptography: pyproject wants >=44.0.2,<45.0.0, nixpkgs has 45.0.4
             substituteInPlace pyproject.toml \
               --replace-fail '"argcomplete==3.5.1"' '"argcomplete"' \
               --replace-fail '"python-dateutil==2.6.1"' '"python-dateutil"' \
-              --replace-fail '"cryptography (>=44.0.2,<45.0.0)"' '"cryptography"' \
-              --replace-fail '"xdg"' '"xdg-base-dirs"'
+              --replace-fail '"cryptography (>=44.0.2,<45.0.0)"' '"cryptography"'
           '';
 
           build-system = with python.pkgs; [
@@ -60,7 +62,7 @@
           ];
 
           dependencies = with python.pkgs; [
-            xdg-base-dirs
+            xdg
             argcomplete
             requests
             borb
