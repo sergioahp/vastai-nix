@@ -15,14 +15,14 @@
 
         vastai = python.pkgs.buildPythonPackage rec {
           pname = "vastai";
-          version = "0.2.8";
+          version = "0.5.0";
           pyproject = true;
 
           src = pkgs.fetchFromGitHub {
             owner = "vast-ai";
             repo = "vast-python";
-            rev = "master";
-            hash = "sha256-ET4NDbr9mJNcSbkzEbhcQjpfVbBn2NOzS8eOpyGHez0=";
+            rev = "v${version}";
+            hash = "sha256-9SEPWRZnFRjZHh2NH3rpL3cThDcUAuXmtiU4js48m0g=";
           };
 
           # Handle poetry-dynamic-versioning which requires git metadata
